@@ -1,13 +1,13 @@
 package minesweeper;
 
-public class field {
+public class Field {
     private static final String TAG = "Field";
 
     private final int rows;
     private final int cols;
     private int mineCount;
     private Cell[][] cells;
-    public field(int rows, int cols, int mineCount){
+    public Field(int rows, int cols, int mineCount){
         this.rows = rows;
         this.cols = cols;
         if(mineCount <= rows * cols){
