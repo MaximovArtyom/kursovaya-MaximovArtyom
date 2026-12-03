@@ -2,7 +2,7 @@ package minesweeper;
 
 import java.util.Objects;
 
-public abstract class BaseGame {
+public abstract class BaseGame implements Comparable<BaseGame>{
     public String getKind(){return "Игра";}
     private static int gameCounter = 0;
     public static final int MAX_LEVEL = 10;
@@ -81,5 +81,12 @@ public abstract class BaseGame {
     @Override
     public String toString() {
         return describe();
+    }
+
+    @Override
+    public int compareTo(BaseGame other) {
+        int thisScore = (this instanceof Scorable s) ? s.getScore() : -1;
+        int otherScore = (other instanceof Scorable s) ? s.getScore() : -1;
+        return Integer.compare(thisScore, otherScore);
     }
 }
