@@ -1,0 +1,132 @@
+<mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <mxCell id="bg" value="BaseGame {abstract}" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="700" y="60" width="280" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="bg1" value="- номерИгры : int&#10;- поле : Field&#10;- завершена : bool&#10;- победа : bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="bg">
+      <mxGeometry y="30" width="280" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="bg2" value="+ Начать() : void {abstract}&#10;+ СделатьХод(строка : int, столбец : int, флаг : bool) : void&#10;+ Описать() : string {virtual}&#10;+ Клонировать() : unique_ptr&lt;BaseGame&gt; {abstract}" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="bg">
+      <mxGeometry y="100" width="280" height="80" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ag" value="AdventureGame {final}" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+      <mxGeometry x="500" y="340" width="280" height="160" as="geometry" />
+    </mxCell>
+    <mxCell id="ag1" value="- уровень : int&#10;- лимитХодов : int&#10;- оставшиесяХоды : int&#10;- политика : IScorePolicy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="ag">
+      <mxGeometry y="30" width="280" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="ag2" value="+ Начать() : void&#10;+ СменитьПолитику(policy : IScorePolicy) : void&#10;+ Описать() : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="ag">
+      <mxGeometry y="100" width="280" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="cg" value="ClassicGame" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+      <mxGeometry x="900" y="340" width="280" height="130" as="geometry" />
+    </mxCell>
+    <mxCell id="cg1" value="- индексПоля : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cg">
+      <mxGeometry y="30" width="280" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="cg2" value="+ Начать() : void&#10;+ Описать() : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cg">
+      <mxGeometry y="60" width="280" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="f" value="Field" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="1300" y="60" width="260" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="f1" value="- строки : int&#10;- столбцы : int&#10;- количествоМин : int&#10;- клетки : vector&lt;vector&lt;Cell&gt;&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="f">
+      <mxGeometry y="30" width="260" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="f2" value="+ РазместитьМины() : void&#10;+ ПодсчитатьСоседей() : void&#10;+ ОткрытьКлетку(строка : int, столбец : int) : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="f">
+      <mxGeometry y="100" width="260" height="80" as="geometry" />
+    </mxCell>
+
+    <mxCell id="c" value="Cell" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="1300" y="320" width="260" height="140" as="geometry" />
+    </mxCell>
+    <mxCell id="c1" value="- состояние : CellState&#10;- этоМина : bool&#10;- соседниеМины : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="c">
+      <mxGeometry y="30" width="260" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="c2" value="+ Открыть() : void&#10;+ ПоставитьФлаг() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="c">
+      <mxGeometry y="90" width="260" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="gs" value="GameScore {значимый}" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+      <mxGeometry x="100" y="340" width="280" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="gs1" value="- очки : long long" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="gs">
+      <mxGeometry y="30" width="280" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="gs2" value="+ operator+=(other : GameScore) : GameScore&amp;&#10;+ operator+(left : GameScore, right : GameScore) : GameScore&#10;+ operator*(score : GameScore, n : int) : GameScore&#10;+ operator&lt;=&gt;(other : GameScore) : auto&#10;+ operator&lt;&lt;(out : ostream, score : GameScore) : ostream&amp;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="gs">
+      <mxGeometry y="60" width="280" height="120" as="geometry" />
+    </mxCell>
+
+    <mxCell id="isc" value="&lt;&lt;interface&gt;&gt;&#10;IScorable" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+      <mxGeometry x="100" y="600" width="280" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="isc1" value="+ НачислитьОчки(очки : int) : void&#10;+ СброситьСчёт() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="isc">
+      <mxGeometry y="40" width="280" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="isp" value="&lt;&lt;interface&gt;&gt;&#10;IScorePolicy" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+      <mxGeometry x="420" y="600" width="280" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="isp1" value="+ Рассчитать(клетки : int, секунды : int) : GameScore" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="isp">
+      <mxGeometry y="40" width="280" height="40" as="geometry" />
+    </mxCell>
+
+    <mxCell id="lc" value="LevelCatalog&lt;T&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+      <mxGeometry x="760" y="600" width="280" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="lc1" value="- имя : string&#10;- уровни : vector&lt;unique_ptr&lt;T&gt;&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="lc">
+      <mxGeometry y="30" width="280" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="lc2" value="+ Add(level : unique_ptr&lt;T&gt;) : void&#10;+ Find(title : string_view) : const T*&lt;br&gt;+ Find(gameNumber : int) : const T*&lt;br&gt;+ TakeAll&lt;U&gt;(other : LevelCatalog&lt;U&gt;&amp;) : void&lt;br&gt;+ PercentCompleted&lt;N&gt;(part : N, whole : N) : double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="lc">
+      <mxGeometry y="80" width="280" height="100" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ga" value="GameAttempt {struct}" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="600" width="260" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="ga1" value="+ названиеИгры : string&#10;+ количествоХодов : int&#10;+ итоговыйСчёт : GameScore&#10;+ завершена : bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="ga">
+      <mxGeometry y="30" width="260" height="80" as="geometry" />
+    </mxCell>
+
+    <mxCell id="gr" value="GameResult = variant&lt;Victory, Defeat, Timeout&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+      <mxGeometry x="1420" y="600" width="260" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="gr1" value="Victory {итоговыйСчёт : int}&#10;Defeat {открытыхКлеток : int}&#10;Timeout {осталосьСекунд : int}" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="gr">
+      <mxGeometry y="30" width="260" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ses" value="GameSession" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="780" width="260" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="ses1" value="- льготныеХоды : int&#10;- попытки : vector&lt;GameAttempt&gt;&#10;+ AddAttempt(attempt : GameAttempt) : void&#10;+ CountPenalized() : long long {лямбда [this]}" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="ses">
+      <mxGeometry y="30" width="260" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="inh1" style="endArrow=block;endFill=0;html=1;" edge="1" parent="1" source="ag" target="bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="inh2" style="endArrow=block;endFill=0;html=1;" edge="1" parent="1" source="cg" target="bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="comp1" value="поле&#10;1" style="startArrow=diamondThin;startFill=1;endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="bg" target="f"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="comp2" value="клетки&#10;1..*" style="startArrow=diamondThin;startFill=1;endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="f" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="agg1" value="политика&#10;0..1" style="startArrow=diamondThin;startFill=0;endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="ag" target="isp"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="impl1" style="endArrow=block;endFill=0;dashed=1;html=1;" edge="1" parent="1" source="ag" target="isc"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="assoc1" value="хранит T&#10;0..*" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="lc" target="bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="assoc2" value="попытки&#10;0..*" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="ses" target="ga"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="assoc3" value="итог&#10;1" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="ga" target="gs"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="note1" value="{строки * столбцы &gt; количествоМин}" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF9B2;strokeColor=#D6B656;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="1420" y="20" width="220" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="note2" value="{уровень &gt;= 1}" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF9B2;strokeColor=#D6B656;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="500" y="500" width="140" height="40" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>
