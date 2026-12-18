@@ -19,10 +19,6 @@ public class LevelCatalog<T extends BaseGame> {
         return levels.size();
     }
 
-    public T get(int index) {
-        return levels.get(index);
-    }
-
     public T find(String title) {
         for (T level : levels) {
             if (level.getTitle().equals(title)) {
@@ -69,14 +65,6 @@ public class LevelCatalog<T extends BaseGame> {
 
     public <U extends T> void takeAll(LevelCatalog<U> other) {
         levels.addAll(other.releaseAll());
-    }
-
-    public <N extends Number> double percentCompleted(N completed, N total) {
-        double totalValue = total.doubleValue();
-        if (totalValue == 0) {
-            throw new IllegalArgumentException("Всего уровней не может быть 0");
-        }
-        return 100.0 * completed.doubleValue() / totalValue;
     }
 
     public String getName() {
