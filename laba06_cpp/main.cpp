@@ -96,9 +96,6 @@ int main()
     std::cout << "Percent(1.5, 6.0) = "
         << GameStatistics::Percent(1.5, 6.0) << "%\n";
 
-    std::cout << "adventureLevels.PercentCompleted(2, 8) = "
-        << adventureLevels.PercentCompleted(2, 8) << "%\n";
-
     // Вызов с недопустимым типом (не скомпилируется благодаря концепту Numeric):
     // GameStatistics::Percent(std::string{"3"}, std::string{"12"});
 
