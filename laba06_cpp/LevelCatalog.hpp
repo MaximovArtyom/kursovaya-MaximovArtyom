@@ -107,20 +107,6 @@ namespace minesweeper
             }
         }
 
-        template<typename Predicate>
-        [[nodiscard]] std::vector<const T*> FindIf(Predicate pred) const
-        {
-            std::vector<const T*> result;
-            for (const auto& level : m_levels)
-            {
-                if (pred(*level))
-                {
-                    result.push_back(level.get());
-                }
-            }
-            return result;
-        }
-
         [[nodiscard]] const std::string& GetName() const
         {
             return m_name;
