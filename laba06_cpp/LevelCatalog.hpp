@@ -107,17 +107,6 @@ namespace minesweeper
             }
         }
 
-        template<typename N>
-            requires std::integral<N> || std::floating_point<N>
-        [[nodiscard]] double PercentCompleted(N completed, N total) const
-        {
-            if (total == 0)
-            {
-                throw std::invalid_argument{ "PercentCompleted: total == 0" };
-            }
-            return 100.0 * static_cast<double>(completed) / static_cast<double>(total);
-        }
-
         template<typename Predicate>
         [[nodiscard]] std::vector<const T*> FindIf(Predicate pred) const
         {
