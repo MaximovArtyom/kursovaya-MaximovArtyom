@@ -79,9 +79,6 @@ public class Main {
         System.out.println("Percent(1.5, 6.0) = "
                 + GameStatistics.percentCompleted(1.5, 6.0) + "%");
 
-        System.out.println("adventureLevels.percentCompleted(2, 8) = "
-                + adventureLevels.percentCompleted(2, 8) + "%");
-
         // Вызов с недопустимым типом (не скомпилируется благодаря ограничению extends Number):
         // GameStatistics.percentCompleted("3", "12");
 
