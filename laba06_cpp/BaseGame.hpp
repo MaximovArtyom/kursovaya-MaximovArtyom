@@ -40,6 +40,10 @@ namespace minesweeper
         {
             return GetScoreValue() < other.GetScoreValue();
         }
+        friend std::ostream& operator<<(std::ostream& out, const BaseGame& game) {
+            return out << game.Describe();  
+        }
+
     private:
         std::string m_title;
         int m_gameNumber{};                    
